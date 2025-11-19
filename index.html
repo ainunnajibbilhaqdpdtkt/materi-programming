@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentasi Cyberpunk TKJ</title>
+
+<!-- FONT FUTURISTIK -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* === GLOBAL === */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+/* === BACKGROUND CYBERPUNK KOTA BIRU NEON === */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("https://i.ibb.co/8mRq0qk/cyberpunk-city-blue.jpg") center/cover no-repeat;
+    filter: brightness(0.45);
+    z-index: -3;
+}
+
+/* === NEON FOG (KABUT NEON BIRU) === */
+#fog {
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(0,180,255,0.3), rgba(0,0,20,0.8));
+    animation: fogMove 15s infinite alternate ease-in-out;
+    z-index: -2;
+}
+@keyframes fogMove {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(10%, 10%); }
+}
+
+/* === PARTIKEL NEON === */
+.particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: cyan;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: float 5s infinite linear;
+    z-index: -1;
+}
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* === SLIDE === */
+.slide {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    padding: 50px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: 1s ease;
+    backdrop-filter: blur(3px);
+}
+.active {
+    left: 0;
+}
+
+/* === TEKS GLITCH === */
+.glitch {
+    font-size: 3rem;
+    font-family: 'Orbitron', sans-serif;
+    color: #00eaff;
+    text-shadow: 0 0 20px cyan;
+    position: relative;
+}
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+}
+.glitch::before {
+    color: #0ff;
+    animation: glitch1 1s infinite;
+}
+.glitch::after {
+    color: #00aaff;
+    animation: glitch2 1s infinite;
+}
+@keyframes glitch1 {
+    0% { left: -2px; top: 0; }
+    20% { left: -4px; top: -2px; }
+    40% { left: 2px; top: 2px; }
+    60% { left: -1px; top: 1px; }
+    80% { left: 3px; top: -1px; }
+    100% { left: 0; top: 0; }
+}
+@keyframes glitch2 {
+    0% { left: 2px; top: -1px; }
+    20% { left: 1px; top: 1px; }
+    40% { left: -2px; top: -2px; }
+    60% { left: 3px; top: 0; }
+    80% { left: -3px; top: 2px; }
+    100% { left: 0; top: 0; }
+}
+
+/* === LOGO ANIMASI === */
+#logo {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    color: cyan;
+    text-shadow: 0 0 15px cyan;
+    animation: logoGlow 2s infinite alternate ease-in-out;
+}
+@keyframes logoGlow {
+    from { opacity: 0.5; text-shadow: 0 0 10px cyan; }
+    to { opacity: 1; text-shadow: 0 0 25px cyan; }
+}
+
+/* === GAMBAR PROFIL === */
+.profile {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid cyan;
+    box-shadow: 0 0 30px cyan;
+}
+
+/* === NAVIGASI KANAN VERTIKAL === */
+.nav {
+    position: fixed;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 50;
+}
+
+.nav-btn {
+    padding: 15px;
+    width: 60px;
+    font-size: 1.4rem;
+    font-family: 'Orbitron', sans-serif;
+    border: 2px solid cyan;
+    background: rgba(0,40,60,0.8);
+    color: cyan;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 0 0 15px cyan;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    transform: scale(1.15);
+    background: rgba(0,140,180,0.9);
+    box-shadow: 0 0 25px cyan;
+}
+
+
+/* === TRANSISI HOLOGRAM === */
+.slide.holo {
+    animation: hologram 0.5s ease;
+}
+@keyframes hologram {
+    0% { opacity: 0; clip-path: polygon(0 0, 100% 0, 100% 5%, 0 5%); }
+    50% { opacity: 1; }
+    100% { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="fog"></div>
+<div id="logo">TKJ CYBERPUNK</div>
+
+<!-- PARTIKEL NEON -->
+<script>
+for (let i = 0; i < 60; i++) {
+    let p = document.createElement("div");
+    p.classList.add("particle");
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.top = Math.random() * 100 + "vh";
+    p.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(p);
+}
+</script>
+
+<!-- ========== SLIDE 1 ========== -->
+<div class="slide active" id="slide1">
+    <div class="glitch" data-text="BIODATA SAYA">BIODATA SAYA</div>
+    <br>
+    <img src="foto-saya.jpg" class="profile" alt="Foto Saya">
+    <p><b>Nama:</b> Ainun Najib Bilhaq Dahlan putra</p>
+    <p><b>Jurusan:</b> TKJ - Teknik Komputer & Jaringan</p>
+    <p><b>Cita-cita:</b> Menjadi ahli jaringan & programmer futuristik.</p>
+</div>
+
+<!-- ========== SLIDE 2 ========== -->
+<div class="slide" id="slide2">
+    <div class="glitch" data-text="IP ADDRESS & SUBNETTING">IP ADDRESS & SUBNETTING</div>
+
+    <img src="materi1.jpg" alt="Materi IP Address"
+         style="width:350px; border:3px solid cyan; border-radius:10px; margin-top:20px;
+                box-shadow:0 0 25px cyan;">
+
+    <ul>
+        <li><b>IP Address:</b> Alamat unik perangkat.</li>
+        <li><b>IPv4:</b> 32-bit.</li>
+        <li><b>IPv6:</b> 128-bit.</li>
+        <li><b>Subnetting:</b> Membagi jaringan besar.</li>
+    </ul>
+
+    <!-- PENJELASAN -->
+    <p style="max-width:800px; margin-top:20px;">
+        IP Address adalah alamat yang diberikan pada setiap perangkat sehingga bisa saling berkomunikasi.
+        Subnetting digunakan untuk membagi jaringan besar menjadi lebih kecil agar lebih aman dan efisien.
+        IPv4 masih banyak digunakan, sedangkan IPv6 adalah versi terbaru dengan kapasitas alamat jauh lebih besar.
+    </p>
+</div>
+
+<!-- ========== SLIDE 3 ========== -->
+<div class="slide" id="slide3">
+    <div class="glitch" data-text="DASAR PROGRAMMING">DASAR PROGRAMMING</div>
+
+    <img src="materi2.jpg" alt="Materi Programming"
+         style="width:350px; border:3px solid cyan; border-radius:10px; margin-top:20px;
+                box-shadow:0 0 25px cyan;">
+
+    <ul>
+        <li><b>HTML:</b> Struktur web.</li>
+        <li><b>CSS:</b> Tampilan & desain.</li>
+        <li><b>JavaScript:</b> Interaksi.</li>
+        <li><b>Python:</b> Otomasi & AI.</li>
+    </ul>
+
+    <!-- PENJELASAN -->
+    <p style="max-width:800px; margin-top:20px;">
+        Dalam dunia programming, HTML digunakan untuk membuat kerangka halaman web,
+        CSS digunakan untuk mengatur tampilan agar lebih menarik,
+        JavaScript memberikan logika dan interaksi,
+        dan Python adalah bahasa serbaguna untuk AI, data, otomasi, dan backend.
+    </p>
+</div>
+
+<!-- ========== SLIDE 4 ========== -->
+<div class="slide" id="slide4">
+    <div class="glitch" data-text="JARINGAN DASAR">JARINGAN DASAR</div>
+
+    <img src="materi3.jpg" alt="Materi Jaringan Dasar"
+         style="width:350px; border:3px solid cyan; border-radius:10px; margin-top:20px;
+                box-shadow:0 0 25px cyan;">
+
+    <ul>
+        <li><b>LAN:</b> Jaringan lokal.</li>
+        <li><b>WAN:</b> Jaringan luas.</li>
+        <li><b>Switch:</b> Penghubung perangkat.</li>
+        <li><b>Router:</b> Penghubung jaringan.</li>
+        <li><b>Topologi:</b> Star, Bus, Ring, Mesh.</li>
+    </ul>
+
+    <!-- PENJELASAN -->
+    <p style="max-width:800px; margin-top:20px;">
+        Jaringan dasar mencakup berbagai konsep seperti LAN untuk area lokal dan WAN untuk area yang lebih besar.
+        Switch digunakan untuk menghubungkan perangkat dalam satu jaringan, sedangkan router menghubungkan antar jaringan.
+        Topologi jaringan adalah bentuk atau pola penghubung perangkat, seperti Star, Bus, Ring, dan Mesh.
+    </p>
+</div>
+
+<!-- NAVIGASI KANAN VERTIKAL -->
+<div class="nav">
+    <button onclick="prevSlide()" class="nav-btn">▲</button>
+    <button onclick="nextSlide()" class="nav-btn">▼</button>
+</div>
+
+
+<script>
+let current = 1;
+let total = 4;
+
+function showSlide(n) {
+    for (let i = 1; i <= total; i++) {
+        let slide = document.getElementById("slide" + i);
+        slide.classList.remove("active", "holo");
+    }
+
+    let activeSlide = document.getElementById("slide" + n);
+    activeSlide.classList.add("active", "holo");
+}
+
+function nextSlide() {
+    current++;
+    if (current > total) current = 1;
+    showSlide(current);
+}
+
+function prevSlide() {
+    current--;
+    if (current < 1) current = total;
+    showSlide(current);
+}
+</script>
+
+</body>
+</html>
